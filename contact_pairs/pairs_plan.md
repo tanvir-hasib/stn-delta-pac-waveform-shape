@@ -30,3 +30,14 @@ Written before coupling was computed in any pair other than the registered ones.
 - Everything is reported, whatever it shows.
 
 **Note, added before any coupling was computed:** "most beta" uses the exact earlier rule of each centre. In Düsseldorf, pairs without beta above background count as equal and the first one is used (this matters for FIyfdR). One pair per patient can appear in more than one choice.
+
+---
+
+# Results (added after the run)
+
+242 pairs were tested (182 Düsseldorf, 60 Oxford); waveform shape was matched in all. Tables: `results/contact_pairs_groups.csv`, `contact_pairs_patients.csv`, `contact_pairs_random.csv`. Figure S4.
+
+- **Main conclusion:** does not depend on the pair. No choice B–E exceeded waveform shape (highest Z 0.82, Oxford B), and none of the random picks did (highest Z 2.04).
+- **Standard test, Düsseldorf:** 95% of random picks significant (98.8% with skip-one pairs), so apparent coupling is found with most pairs. Choice B was not significant (z = 0.58, p = 0.27).
+- **Standard test, Oxford:** 75% of random picks significant, so it depends on the pair. The registered pair was not significant (z = 0.41, p = 0.31), but the next pair on the same side was (z = 5.37, p < 0.001). An added check showed that this stays significant without the four strongest patients (p = 0.003).
+- **Spacing:** skip-one pairs in Düsseldorf stayed significant (z = 6.38), so spacing alone is an unlikely reason for the difference between centres.
