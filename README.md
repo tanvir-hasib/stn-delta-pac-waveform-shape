@@ -56,4 +56,4 @@ Paper: in `paper/`, run `pdflatex main`, `bibtex main`, `pdflatex main` twice.
 
 ## Use of AI
 
-Claude (Anthropic) was used to help design the plan, write and test the code, and draft the manuscript. See the declaration in the paper.
+Claude (Anthropic) was used to help write and test the code, and draft the manuscript.
