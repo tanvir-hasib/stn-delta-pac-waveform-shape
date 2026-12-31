@@ -31,3 +31,11 @@ Written before any of these studies was run. Everything here is **exploratory** 
 - *False alarms (k0 cases):* 3 or more of 40 studies called "more than waveform shape" = the test fails for that kind of signal, and the paper must say so.
 - *Oxford result (Z = −1.29):* for each 30% case, the data argue against such coupling only if −1.29 is below the 5th percentile of Z in that case. If this fails for the sharp cases, the paper's statement against 30% coupling must be limited to smooth delta waves.
 - All cases are reported, whatever they show.
+
+---
+
+# Results (added after the run, 31 December 2026)
+
+All 24 cases: `results/simulated_extra_summary.csv` and `simulated_extra_studies.csv`. No rule was changed.
+
+Not in the plan, added afterwards: a mixed Oxford-size study in which the five patients with raised 2:1 or 3:1 locking in the real data (G23, G28, G30, XG37, XG39) had strong tremor and the other eight did not. With 30% coupling, 32 of 40 studies were detected with smooth delta (5th percentile of Z 3.93) and 23 of 40 with very sharp delta (3.56). Without coupling, 0 of 40. In the real data, Z without these five patients was -0.56 (p = 0.73).
