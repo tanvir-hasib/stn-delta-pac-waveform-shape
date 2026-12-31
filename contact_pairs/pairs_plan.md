@@ -28,3 +28,5 @@ Written before coupling was computed in any pair other than the registered ones.
 - *Standard test:* report the share of random picks with p < 0.05. At least 80% = apparent coupling is found with most pairs; 20% or less = it is not; in between = it depends on the pair.
 - *Spacing:* if the standard test in Düsseldorf is no longer significant with skip-one pairs (E), spacing is a possible reason for the difference between centres. If it stays significant, spacing alone is an unlikely reason.
 - Everything is reported, whatever it shows.
+
+**Note, added before any coupling was computed:** "most beta" uses the exact earlier rule of each centre. In Düsseldorf, pairs without beta above background count as equal and the first one is used (this matters for FIyfdR). One pair per patient can appear in more than one choice.
