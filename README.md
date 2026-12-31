@@ -1,10 +1,10 @@
 # Delta phase–amplitude coupling in the subthalamic nucleus: a shape-matched test
 
-Code and manuscript for *"Delta waveform shape can account for apparent delta–beta coupling in the subthalamic nucleus in Parkinson's disease: discovery data and a preregistered test"* (Hasib, Shunmugam, Vengadasalam; manuscript in preparation, not peer reviewed).
+Code, results and figures for *"Delta waveform shape can account for apparent delta–beta coupling in the subthalamic nucleus in Parkinson's disease"* (Hasib, Shunmugam, Muthusamy, Vengadasalam; manuscript in preparation, not peer reviewed).
 
 **Question.** Is delta–beta coupling in STN local field potentials stronger than the shape of the delta wave alone can produce?
 
-**Answer.** Not in these data. In Düsseldorf (discovery, 20 patients) the standard test was positive, but coupling did not exceed waveform shape. In Oxford (registered test, 13 patients) neither test was positive. Weak coupling cannot be excluded.
+**Answer.** Not in these data. In Düsseldorf (discovery, 20 patients) and in a registered test in Oxford (13 patients), coupling did not exceed waveform shape, with any choice of contact pair. Apparent coupling in the standard test was common but changed with the contact pair. Weak coupling cannot be excluded.
 
 | Rest, off medication, delta–beta | Standard test | Beyond waveform shape |
 |---|---|---|
@@ -17,10 +17,12 @@ Registration: https://osf.io/scgwx (31 December 2026). `notebooks/12_oxford_main
 
 | Folder | Content |
 |---|---|
-| `paper/` | LaTeX source, bibliography, figures, supplement, highlights, graphical abstract |
+| `paper/` | Figures and graphical abstract (the manuscript itself is not included) |
 | `notebooks/` | All analysis notebooks, with their outputs, in the order they were made |
 | `figures_code/` | Scripts that compute the figure values and draw every figure |
-| `simulations/` | Simulated studies used to set the cut-off and limits |
+| `simulations/` | Simulated studies: `run_rest.py` and `run_stepping.py` set the cut-off and limits; `run_extra.py` (exploratory, rules in `extra_plan.md`) varies coupling strength and signal type |
+| `contact_pairs/` | Exploratory check of all other contact pairs (rules in `pairs_plan.md`) |
+| `validation/` | `check_artificial_signals.py`: properties of the artificial signals, number of closest signals, difference between centres; `existing_check.py`: comparison with an existing safeguard against spurious coupling |
 | `results/` | Values per patient and per simulated study |
 
 Notebooks 01–08 and 11 are the exploratory Düsseldorf stage. 09 and 10 prepare the Oxford data, 12 is the registered test, and 13 is an exploratory comparison of the centres.
@@ -50,9 +52,9 @@ python figures_code/make_figures.py   # writes the figures into paper/
 
 The peak counts in Fig. 3d are typed in from the outputs of notebooks 08 and 12.
 
-Simulated studies (optional, several hours): `python simulations/run_rest.py 40` and `python simulations/run_stepping.py 40`.
+Contact pairs: `contact_pairs/prepare_dusseldorf_pairs.py`, `prepare_oxford_pairs.py`, then `run_pairs.py`.
 
-Paper: in `paper/`, run `pdflatex main`, `bibtex main`, `pdflatex main` twice.
+Simulated studies (optional, several hours): `python simulations/run_rest.py 40` and `python simulations/run_stepping.py 40`.
 
 ## Use of AI
 

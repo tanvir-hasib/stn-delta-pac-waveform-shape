@@ -125,7 +125,7 @@ def fig2():
     ax=fig.add_subplot(gs[0,:]); ax.set_xlim(0,10); ax.set_ylim(0,2.45); ax.axis('off')
     card(ax,.1,.1,3.0,2.1,None,DB_,'1  Discovery',['Düsseldorf, rest, off medication','20 patients, 240 s','Method developed here','Result: apparent coupling that','waveform shape can explain','Status: exploratory'])
     card(ax,3.5,.1,3.0,2.1,None,'#4B5563','2  Rules fixed',['Simulated Oxford-size studies','Cut-off, limits, outcome table','Contacts chosen by beta power','Plan and code registered','at osf.io/scgwx before any','Oxford delta result was seen'])
-    card(ax,6.9,.1,3.0,2.1,None,OXC_,'3  Registered test, run once',['Main: Oxford, rest, off medication','13 patients, 113–240 s','Secondary: Oxford, stepping','12 patients, on medication','Result: no coupling, apparent','or beyond waveform shape'])
+    card(ax,6.9,.1,3.0,2.1,None,OXC_,'3  Registered test, run once',['Main: Oxford, rest, off medication','13 patients, 113–240 s','Secondary: Oxford, stepping','12 patients, on medication','Result: no coupling beyond','waveform shape'])
     for x_ in (3.14,6.54): ax.add_patch(FancyArrowPatch((x_,1.15),(x_+.33,1.15),arrowstyle='-|>',mutation_scale=13,color=INK,lw=1.6))
     ax.text(-.02,2.42,'a',fontsize=10,fontweight='bold',va='top')
     sub=gs[1,0].subgridspec(2,1,height_ratios=[1.35,1],hspace=.1); ax=fig.add_subplot(sub[0]); x,g=DUS[s0]; i0=100*200; L_=5*200
@@ -213,17 +213,23 @@ def fig6():
     ax.text(4.62,2.93,'cut-off 4.5',fontsize=7.5,va='top'); ax.text(3.73,2.93,'limit 3.85',fontsize=7.5,va='top',ha='right'); ax.set_xlabel('Group $Z$, delta–beta'); ax.set_xlim(-5,7.8); panel_letter(ax,'b',dx=-.30); return fig
 
 def fig7():
-    fig,axs=plt.subplots(1,3,figsize=(6.8,2.9),gridspec_kw=dict(width_ratios=[1.35,1.15,.95],wspace=.55,left=.09,right=.97,top=.84,bottom=.17)); ax=axs[0]
-    for i,t in enumerate(W['TESTS']):
-        for off,c in ((-.2,"Düsseldorf"),(.2,"Oxford")): strip(ax,i+off,full[(full.centre==c)&(full.test==t)].coupling,rcol[c],w=.13,ms=4,mk='o' if c[0]=='D' else 's')
-    ax.set_yscale('symlog',linthresh=.1,linscale=.8); ax.axhline(0,color='#5B616B',lw=1,ls=':'); ax.set_yticks([-.1,0,.1,1,10],['−0.1','0','0.1','1','10']); ax.set_ylim(-.6,14); ax.set_xticks(range(3),['Delta–\ntheta','Delta–\nalpha','Delta–\nbeta']); ax.set_ylabel('Coupling above chance\n(% of variance)')
-    for c,m in (("Düsseldorf",'o'),("Oxford",'s')): ax.plot([],[],m,color=rcol[c],label=c,ms=5)
-    ax.legend(frameon=False,loc='lower left',bbox_to_anchor=(-.05,1.0),ncol=2,fontsize=7.5,handletextpad=.1,columnspacing=.8); panel_letter(ax,'a',dx=-.25,dy=1.06)
-    ax=axs[1]; z=STUDZ["fewer and shorter"][:,2]; ax.hist(z,48,color='#A9CCE8',lw=0); h=ax.get_ylim()[1]; ax.set_ylim(0,h*1.22); ax.axvline(.4128,ymax=.82,color=OXC_,lw=2); ax.axvline(6.85,ymax=.82,color=DB_,lw=2,ls=(0,(4,2))); ax.text(.41,h*1.03,'Oxford\n0.41',ha='center',va='bottom',fontsize=7.5,color='#A8450F'); ax.text(6.85,h*1.03,'All of\nDüsseldorf 6.85',ha='center',va='bottom',fontsize=7.5,color=DB_); ax.set_xlabel('Group $z$, delta–beta'); ax.set_ylabel('Samples'); panel_letter(ax,'b',dx=-.30,dy=1.06)
-    ax=axs[2]
-    for i,(k,l) in enumerate(K7):
-        v=100*small[(small.study==k)&(small.test=='delta-beta')].significant.iloc[0]; ax.barh(i,v,color='#2F78B3' if i else DB_,height=.55); ax.text(4,i,f'{v:.0f}%',va='center',fontsize=8,color='white',fontweight='bold')
-    ax.axvline(80,color=INK,lw=1.1,ls=(0,(4,2))); ax.axvline(50,color=INK,lw=1.1,ls=':'); ax.set_yticks(range(3),[l for _,l in K7]); ax.invert_yaxis(); ax.set_xlim(0,100); ax.set_xticks([0,50,80]); ax.set_xlabel('Significant samples (%)'); panel_letter(ax,'c',dx=-.5,dy=1.06); return fig
+    """Limited data and choice of contact pair."""
+    G=pd.read_csv(ROOT/"results"/"contact_pairs_groups.csv"); Q=pd.read_csv(ROOT/"results"/"contact_pairs_random.csv")
+    fig,axs=plt.subplots(1,3,figsize=(6.9,3.9),gridspec_kw=dict(width_ratios=[.95,1.05,1.05],left=.075,right=.985,top=.87,bottom=.125)); fig.subplots_adjust(wspace=.12)
+    ax=axs[0]; z=STUDZ["fewer and shorter"][:,2]; ax.hist(z,48,color='#A9CCE8',lw=0); h=ax.get_ylim()[1]; ax.set_ylim(0,h*1.2); ax.axvline(.4128,ymax=.84,color=OXC_,lw=2); ax.axvline(6.85,ymax=.84,color=DB_,lw=2,ls=(0,(4,2))); ax.text(.41,h*1.02,'Oxford\n0.41',ha='center',va='bottom',fontsize=7.5,color='#A8450F'); ax.text(6.85,h*1.02,'Düsseldorf\n6.85',ha='center',va='bottom',fontsize=7.5,color=DB_); ax.set_xlabel('Standard test, group $z$'); ax.set_ylabel('Samples of Oxford size'); panel_letter(ax,'a',dx=-.24,dy=1.05)
+    b=ax.get_position(); ax.set_position([b.x0,b.y0,b.width*.83,b.height]); N={'A':'Main pair','B':'Next pair,\nsame side','C':'Other side','D':'Least beta','E':'Skip-one'}; y=0; yt=[]; yl=[]
+    for k,a in enumerate(axs[1:]):
+        b=a.get_position(); a.set_position([b.x0+(.085 if k==0 else .035),b.y0,b.width-(.055 if k==0 else .03),b.height])
+    for c in rcol:
+        g=G[(G.centre==c)&G.choice.isin(list('ABCDE'))]; y0=y
+        for r in g.itertuples():
+            mk='o' if c[0]=='D' else 's'; axs[1].plot(r.z,y,mk,ms=7,mfc=rcol[c] if r.p<.05 else 'white',mec=rcol[c],mew=1.4,zorder=4); axs[2].plot(r.Z,y,mk,ms=7,color=rcol[c],zorder=4); yt.append(y); yl.append(N[r.choice]); y+=1
+        for a,k in ((axs[1],'z'),(axs[2],'Z')):
+            q=Q[Q.set==c][k]; v=a.violinplot(q,[y],orientation='horizontal',widths=.8,showextrema=False); [w.set(facecolor=rcol[c],alpha=.3,edgecolor='none') for w in v['bodies']]; a.plot([q.median()]*2,[y-.35,y+.35],color=INK,lw=2)
+        yt.append(y); yl.append('Random pairs'); axs[1].text(.98,y0-.62,c,transform=axs[1].get_yaxis_transform(),ha='right',va='center',fontsize=8,fontweight='bold',color=rcol[c]); y+=2
+    for a in axs[1:]: a.axvline(0,color='#5B616B',lw=1,ls=':'); a.set_ylim(y-1.4,-1.1); a.set_yticks(yt,yl if a is axs[1] else ['']*len(yt)); a.tick_params(axis='y',length=0)
+    axs[2].axvline(4.5,color=INK,lw=1.1,ls=(0,(4,2))); axs[2].text(4.35,-.7,'cut-off',ha='right',va='center',fontsize=7.5); axs[2].set_xlim(-5,5.2)
+    axs[1].set_xlabel('Standard test, group $z$'); axs[2].set_xlabel('Beyond waveform shape, group $Z$'); panel_letter(axs[1],'b',dx=-.12,dy=1.05); panel_letter(axs[2],'c',dx=-.05,dy=1.05); return fig
 
 def fig8():
     fig=plt.figure(figsize=(6.85,4.7)); gs=fig.add_gridspec(2,12,hspace=.55,wspace=3.4,left=.085,right=.955,top=.94,bottom=.11,height_ratios=[1,1.05])
@@ -269,6 +275,35 @@ def all_patients(c, DD, nc=5):
     fig.text(.5,.01,'Phase frequency (Hz)',ha='center',fontsize=9); fig.text(.012,.5,'Amplitude frequency (Hz)',rotation=90,va='center',fontsize=9); cb=fig.colorbar(im,cax=fig.add_axes([.94,.35,.014,.3]),extend='both'); cb.set_label('Coupling ($z$)'); cb.outline.set_visible(False)
     return fig
 
+def method_figure():
+    """How one artificial signal is made, and the null distributions of the group test."""
+    x,g=DUS[s0]; x0,_=T.cut_len(x,g); slow,fast=T.TESTS["delta-beta"]; B=T.Bands(len(x0)); X=np.fft.rfft(x0); f=B.f; rng=np.random.default_rng(12)
+    low=X*(f<4); hi=[X*((f>=a)&(f<b)) for a,b in ((4,8),(8,13),(13,30),(30,200))]; d=B.analytic(X,slow); phi=np.angle(d); K=np.arange(2,31); w,share,decay=.8,.35,.5
+    h=np.abs(d)*sum(k**-decay*np.cos(k*phi+k*.9-.4) for k in K); H=np.fft.rfft(h)*(f>=4); q=(f>=13)&(f<30); H*=np.sqrt(share*np.sum(np.abs(X[q])**2)/np.sum(np.abs(H[q])**2)); inv=lambda Y: np.fft.irfft(Y,len(x0))
+    p1=inv(w*low+np.sqrt(1-w**2)*low*np.exp(2j*np.pi*rng.random(len(f)))); p2=inv(np.sqrt(1-share)*sum(v*np.exp(-2j*np.pi*f*rng.uniform(10,len(x0)/200-10)) for v in hi)); p3=inv(H); tot=p1+p2+p3
+    fig=plt.figure(figsize=(6.9,4.9)); gs=fig.add_gridspec(2,2,height_ratios=[1.45,1],hspace=.32,wspace=.25,left=.075,right=.985,top=.97,bottom=.1); ax=fig.add_subplot(gs[0,:]); a=100*200; t=np.arange(1200)/200; sd=x0.std()*6
+    for i,(v,l,c) in enumerate(((x0,'Real recording',DB_),(p1,'1  Low frequencies, phases\npartly randomised','#4B5563'),(p2,'2  Faster bands, each\nshifted in time','#4B5563'),(p3,'3  Harmonics of delta,\nrandom strength',OXC_),(tot,'1 + 2 + 3\nArtificial signal',INK))):
+        ax.plot(t,(v[a:a+1200]-v[a:a+1200].mean())/sd-i*1.0-(.25 if i==4 else 0),color=c,lw=.8); ax.text(-.12,-i*1.0-(.25 if i==4 else 0),l,ha='right',va='center',fontsize=8,color=c,fontweight='bold' if i in (0,4) else None)
+    ax.plot([5,6],[-4.95]*2,color=INK,lw=1.5); ax.text(5.5,-5.0,'1 s',ha='center',va='top',fontsize=7.5); ax.axis('off'); ax.set_xlim(-1.75,6.05); ax.set_ylim(-5.35,.75); ax.text(-1.95,.7,'a',fontsize=10,fontweight='bold',va='top')
+    for i,(c,DD) in enumerate((("Düsseldorf",DUS),("Oxford",OX))):
+        ax=fig.add_subplot(gs[1,i]); z=[SH[(c,s,'delta-beta')]['z'] for s in DD]; rng=np.random.default_rng(31); n=np.array([rng.choice(SH[(c,s,'delta-beta')]['null'],20000) for s in DD]).mean(0); o=np.mean(z)
+        ax.hist(n,60,color='#C9CED6',lw=0); m=ax.get_ylim()[1]; ax.set_ylim(0,m*1.25); ax.axvline(o,ymax=.8,color=rcol[c],lw=2.2); ax.text(o,m*1.03,f'{c}\n$Z$ = {(o-n.mean())/n.std():.2f}'.replace('-','−'),ha='center',va='bottom',fontsize=8,color=rcol[c],fontweight='bold'); cut=n.mean()+4.5*n.std(); ax.axvline(cut,ymax=.8,color=INK,lw=1.1,ls=(0,(4,2))); ax.text(cut,m*1.03,'cut-off',ha='center',va='bottom',fontsize=7.5); ax.set_xlabel('Mean score of the group'); ax.set_ylabel('Sets of artificial scores' if i==0 else ''); ax.margins(x=.02); panel_letter(ax,'bc'[i],dx=-.13,dy=1.0)
+    return fig
+
+def extra_simulations():
+    """All studies of simulations/run_extra.py."""
+    E=pd.read_csv(ROOT/"results"/"simulated_extra_studies.csv"); S=pd.read_csv(ROOT/"results"/"simulated_extra_summary.csv").set_index("case"); LAB=dict(smooth='Smooth',moderate='Moderately sharp',sharp='Very sharp',transient='Separate fast-rise waves',irregular='Irregular 1–4 Hz',asymmetry='Asymmetry drifts',tremor='Smooth, strong tremor',longburst='Smooth, long beta bursts',together='Sharp when coupled',weakbeta='Smooth, half the beta',weakdelta='Smooth, half the delta',sharp_k30_pulse='Very sharp, heartbeat')
+    g=[('No coupling',['moderate_k0','transient_k0','irregular_k0','asymmetry_k0','longburst_k0','tremor_k0'],'#8A8F98'),('10%',['smooth_k10','sharp_k10'],'#C9A7DE'),('20%',['smooth_k20','sharp_k20'],'#A872C8'),('30%',['smooth_k30','moderate_k30','irregular_k30','longburst_k30','asymmetry_k30','sharp_k30','transient_k30','together_k30','sharp_k30_pulse','weakdelta_k30','weakbeta_k30','tremor_k30'],'#7A3E9D'),('50%',['smooth_k50','sharp_k50'],'#4B1F66')]
+    fig,ax=plt.subplots(figsize=(7.0,6.6)); fig.subplots_adjust(left=.36,right=.84,top=.93,bottom=.08); y=0; yt=[]; yl=[]; rg=np.random.default_rng(0)
+    for lab,cs,col in g:
+        y0=y
+        for c in cs:
+            z=E[E.case==c].Z.values; ax.plot(z,y+rg.uniform(-.24,.24,len(z)),'o',ms=2.8,color=col,alpha=.6,mec='none'); ax.plot([np.median(z)]*2,[y-.36,y+.36],color=INK,lw=2); r=S.loc[c]
+            ax.text(1.02,y,f'{int(r.detected)}/40  ({r.lo:.0f}–{r.hi:.0f}%)',transform=ax.get_yaxis_transform(),va='center',fontsize=7.5); yt.append(y); yl.append(LAB.get(c,LAB[c.split('_')[0]])); y+=1
+        ax.text(-.52,(y0+y-1)/2,lab,transform=ax.get_yaxis_transform(),ha='center',va='center',rotation=90 if len(cs)>4 else 0,fontsize=9,fontweight='bold',color='#7A3E9D' if lab!='No coupling' else '#5B616B'); y+=.7
+    ax.axvline(4.5,color=INK,lw=1.1,ls=(0,(4,2))); ax.axvline(-1.289,color=OXC_,lw=1.6); ax.text(4.5,-1.0,'cut-off 4.5',ha='center',fontsize=7.5); ax.text(-1.289,-1.0,'Oxford −1.29',ha='center',fontsize=7.5,color='#A8450F'); ax.text(1.02,-1.0,'Detected (95% CI)',transform=ax.get_yaxis_transform(),fontsize=7.5,fontweight='bold')
+    ax.set_yticks(yt,yl); ax.set_ylim(y-.6,-.7); ax.set_xlabel('Group $Z$, delta–beta (one point per simulated study)'); ax.tick_params(axis='y',length=0); return fig
+
 def save(fig, name):
     fig.savefig(OUT / name); plt.close(fig); print(name)
 
@@ -302,3 +337,4 @@ if __name__ == "__main__":
     save(fig5(), "fig5_patients.png"); save(fig6(), "fig6_main_result.png"); save(fig7(), "fig7_centres.png"); save(fig8(), "fig8_stepping.png")
     save(all_patients("Düsseldorf", DUS), "figS1_dusseldorf_patients.png"); save(all_patients("Oxford", OX), "figS2_oxford_patients.png")
     save(graphical_abstract(), "graphical_abstract.png")
+    apply_figure_style(); save(extra_simulations(), "figS3_extra_simulations.png"); save(method_figure(), "figS4_method.png")

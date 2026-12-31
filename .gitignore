@@ -9,3 +9,9 @@ __pycache__/
 *.out
 *.spl
 simulations/extra_parts/
+
+# manuscript files are not shared here
+paper/*.tex
+paper/*.pdf
+paper/*.bib
+paper/highlights.txt
